@@ -70,6 +70,9 @@
     .mdrow { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; color:var(--ink) }
     .mdrow span:nth-child(2) { color:var(--muted); margin-left:auto }
     .mdi { width:26px; text-align:center; font-size:16px }
+    .setrow { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0 }
+    .setrow + .setrow { border-top:1px solid var(--line); margin-top:4px; padding-top:10px }
+    .setrow .meta { margin-top:2px }
     .byline { font-size:11px; letter-spacing:.6px; color:#cdb77a; margin:1px 0 0 45px; opacity:.9 }
     .ring-btn {
       background:rgba(255,255,255,.14); border:0; border-radius:16px; padding:7px 12px;
@@ -751,30 +754,16 @@
       </div>
       <button class="btn" type="button" onclick="saveShelf(this)">Save</button>
     </div>
-    <h3>Reading log</h3>
+    <h3>Reading log &amp; medals</h3>
     <div class="panel">
-      <p class="muted" style="margin-top:0">This week, this month and your streak are counted from these entries only. If a number looks too high, change or delete the wrong entry here. This never changes the pages of the book itself.</p>
-      <div class="meta" id="lgSum" style="margin-bottom:6px"></div>
-      <div id="logFixBox"></div>
+      <div class="setrow"><div><b>Reading log</b><div class="meta" id="lgSumS">Fix wrong entries</div></div><button class="btn light sm" type="button" onclick="openModal('logModal')">Open</button></div>
+      <div class="setrow"><div><b>Medals</b><div class="meta" id="mdSumS">Levels and history</div></div><button class="btn light sm" type="button" onclick="openModal('medModal')">Open</button></div>
     </div>
     <h3>Reading targets</h3>
     <div class="panel">
       <p class="muted" style="margin-top:0">Tick a target to show it on the home page; untick to hide it. The reminder email and the home page use these numbers to tell you how many pages to read today.</p>
       <div id="targetBox"></div>
       <button class="btn" type="button" onclick="saveTargets(this)" style="margin-top:8px">Save targets</button>
-    </div>
-    <h3>Medals</h3>
-    <div class="panel" id="medBox">
-      <p class="muted" style="margin-top:0">At the end of every week and every month you earn a medal from how much of your target you reached. Set the levels below.</p>
-      <label class="cnt" style="margin-bottom:8px"><input type="checkbox" id="mdOn"><span>Show medals</span></label>
-      <div class="row" style="gap:8px;margin-bottom:8px">
-        <div class="field" style="flex:1"><label>🥇 Gold at %</label><input id="mdG" type="number" inputmode="numeric" min="1"></div>
-        <div class="field" style="flex:1"><label>🥈 Silver at %</label><input id="mdS" type="number" inputmode="numeric" min="1"></div>
-        <div class="field" style="flex:1"><label>🥉 Bronze at %</label><input id="mdB" type="number" inputmode="numeric" min="1"></div>
-      </div>
-      <button class="btn" type="button" onclick="saveMedals(this)">Save medals</button>
-      <div id="medHist" style="margin-top:12px"></div>
-      <p class="muted" style="margin-bottom:0;font-size:12px">Medals use your current weekly and monthly target for all past weeks and months.</p>
     </div>
     <h3>Book popup fields</h3>
     <div class="panel">
@@ -1055,6 +1044,35 @@
     <div class="grab"></div>
     <div class="sheet-head"><h2 id="flTitle">Books finished</h2><button class="x" type="button" onclick="closeModal('flModal')" aria-label="Close">✕</button></div>
     <div id="flList"></div>
+  </div>
+</div>
+
+<div class="modal" id="logModal">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>Reading log</h2><button class="x" type="button" onclick="closeModal('logModal')" aria-label="Close">✕</button></div>
+    <p class="muted" style="margin-top:0">This week, this month and your streak are counted from these entries only. If a number looks too high, change or delete the wrong entry here. This never changes the pages of the book itself.</p>
+    <div class="meta" id="lgSum" style="margin-bottom:6px"></div>
+    <div id="logFixBox"></div>
+  </div>
+</div>
+
+<div class="modal" id="medModal">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>Medals</h2><button class="x" type="button" onclick="closeModal('medModal')" aria-label="Close">✕</button></div>
+    <div id="medBox">
+      <p class="muted" style="margin-top:0">At the end of every week and every month you earn a medal from how much of your target you reached. Set the levels below.</p>
+      <label class="cnt" style="margin-bottom:8px"><input type="checkbox" id="mdOn"><span>Show medals</span></label>
+      <div class="row" style="gap:8px;margin-bottom:8px">
+        <div class="field" style="flex:1"><label>🥇 Gold at %</label><input id="mdG" type="number" inputmode="numeric" min="1"></div>
+        <div class="field" style="flex:1"><label>🥈 Silver at %</label><input id="mdS" type="number" inputmode="numeric" min="1"></div>
+        <div class="field" style="flex:1"><label>🥉 Bronze at %</label><input id="mdB" type="number" inputmode="numeric" min="1"></div>
+      </div>
+      <button class="btn" type="button" onclick="saveMedals(this)">Save medals</button>
+      <div id="medHist" style="margin-top:12px"></div>
+      <p class="muted" style="margin-bottom:0;font-size:12px">Medals use your current weekly and monthly target for all past weeks and months.</p>
+    </div>
   </div>
 </div>
 
@@ -1628,6 +1646,7 @@ function renderLogFix() {
   lgRows = logGroups();
   var td = today();
   $('lgSum').textContent = 'Today ' + pagesSince(td) + ' · this week ' + pagesSince(weekStart()) + ' · this month ' + pagesSince(td.slice(0, 7) + '-01') + ' pages';
+  if ($('lgSumS')) $('lgSumS').textContent = $('lgSum').textContent;
   var shown = lgRows.slice(0, 60);
   el.innerHTML = shown.length ? shown.map(function (r, i) {
     return '<div class="lgrow"><div class="lgt"><b>' + esc(r.date) + '</b> <span>·</span> ' + esc(r.title || 'Book') + '</div>' +
@@ -1706,6 +1725,8 @@ function renderMedalSettings() {
     }).join('');
   }
   $('medHist').innerHTML = hist('week', 'Weekly medals') + hist('month', 'Monthly medals');
+  var ms = function (k) { var n = { gold: 0, silver: 0, bronze: 0 }; medalPeriods(k, 12).forEach(function (p) { if (p.medal) n[p.medal]++; }); return '🥇' + n.gold + ' 🥈' + n.silver + ' 🥉' + n.bronze; };
+  if ($('mdSumS')) $('mdSumS').textContent = !mc.on ? 'Off' : (c.week.on ? 'Weeks ' + ms('week') : '') + (c.week.on && c.month.on ? ' · ' : '') + (c.month.on ? 'Months ' + ms('month') : '') || 'Turn a target on to earn medals';
 }
 function saveMedals(btn) {
   var g = Number($('mdG').value) || 0, s = Number($('mdS').value) || 0, b = Number($('mdB').value) || 0;
@@ -3339,11 +3360,22 @@ function monthName(y, m, withYear) {
   return new Date(Date.UTC(y, m - 1, 1)).toLocaleString('en-GB', { month: 'long', year: withYear ? 'numeric' : undefined, timeZone: 'UTC' });
 }
 
+/* the book you are reading now = the in-progress book you logged most recently */
+function currentBook() {
+  var rs = data.books.filter(function (b) { return ['Currently Reading', 'Partially'].indexOf(b.status) >= 0; });
+  if (!rs.length) return null;
+  var best = null, bd = '';
+  (data.log || []).forEach(function (r) {
+    var b = rs.find(function (x) { return String(x.id) === String(r.bookId); });
+    if (b && r.date >= bd) { bd = r.date; best = b; }
+  });
+  return best || rs[0];
+}
 function renderToday() {
   var box = $('todayCard');
   if (!loaded) { box.innerHTML = ''; return; }
   var map = logMap(), t = today(), s = streaks(map), ms = monthStats(map, t.slice(0, 7)), tp = map[t] || 0;
-  var cur = data.books.find(function (b) { return ['Currently Reading', 'Partially'].indexOf(b.status) >= 0; });
+  var cur = currentBook();
   var nudge;
   if (tp > 0) nudge = '✅ Today you read <b>' + tp + ' page' + (tp > 1 ? 's' : '') + '</b>. ' + (s.cur > 1 ? 'Keep your ' + s.cur + '-day streak going tomorrow!' : 'Come back tomorrow to build a streak.');
   else nudge = 'You haven’t logged any reading today' + (s.cur > 0 ? ' — read a few pages to keep your <b>' + s.cur + '-day streak</b> alive!' : '. Even 5 pages starts a streak.');
