@@ -756,7 +756,7 @@
     </div>
     <h3>Reading log &amp; medals</h3>
     <div class="panel">
-      <div class="setrow"><div><b>Reading log</b><div class="meta" id="lgSumS">Fix wrong entries</div></div><button class="btn light sm" type="button" onclick="openModal('logModal')">Open</button></div>
+      <div class="setrow"><div><b>Reading log</b><div class="meta" id="lgSumS">Fix wrong entries</div></div><button class="btn light sm" type="button" onclick="openModal('logFixModal')">Open</button></div>
       <div class="setrow"><div><b>Medals</b><div class="meta" id="mdSumS">Levels and history</div></div><button class="btn light sm" type="button" onclick="openModal('medModal')">Open</button></div>
     </div>
     <h3>Reading targets</h3>
@@ -1047,10 +1047,10 @@
   </div>
 </div>
 
-<div class="modal" id="logModal">
+<div class="modal" id="logFixModal">
   <div class="sheet">
     <div class="grab"></div>
-    <div class="sheet-head"><h2>Reading log</h2><button class="x" type="button" onclick="closeModal('logModal')" aria-label="Close">✕</button></div>
+    <div class="sheet-head"><h2>Reading log</h2><button class="x" type="button" onclick="closeModal('logFixModal')" aria-label="Close">✕</button></div>
     <p class="muted" style="margin-top:0">This week, this month and your streak are counted from these entries only. If a number looks too high, change or delete the wrong entry here. This never changes the pages of the book itself.</p>
     <div class="meta" id="lgSum" style="margin-bottom:6px"></div>
     <div id="logFixBox"></div>
